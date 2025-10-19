@@ -68,7 +68,55 @@
             text-align: center;
             /* FIX: This makes the wrapper itself scrollable if content overflows */
             overflow-y: auto;
+            position: relative; /* Needed for pseudo-elements */
+            overflow: hidden;   /* Keeps decorations inside the rounded corners */
         }
+
+        /* Ensure all direct children are above the pseudo-elements */
+        .slide-content-wrapper > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* The decorations */
+        .slide-content-wrapper::before,
+        .slide-content-wrapper::after {
+            content: '';
+            position: absolute;
+            z-index: 0;
+            transition: all 0.4s ease-in-out;
+            opacity: 0.6;
+        }
+
+        /* Top-left decoration (mustard) */
+        .slide-content-wrapper::before {
+            top: 0;
+            left: 0;
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, var(--mustard) 25%, transparent 25.1%);
+        }
+
+        /* Bottom-right decoration (navy) */
+        .slide-content-wrapper::after {
+            bottom: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(315deg, var(--navy) 25%, transparent 25.1%);
+        }
+
+        /* Animate on hover for a nice touch */
+        .slide.active .slide-content-wrapper:hover::before {
+            transform: translate(10px, 10px) rotate(5deg);
+            opacity: 0.8;
+        }
+
+        .slide.active .slide-content-wrapper:hover::after {
+            transform: translate(-10px, -10px) rotate(-5deg);
+            opacity: 0.8;
+        }
+
 
         .slide.active {
             opacity: 1;
@@ -438,5 +486,6 @@
     </script>
 </body>
 </html>
+
 
 
